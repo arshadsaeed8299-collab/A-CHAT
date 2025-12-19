@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Chat – Talk to Strangers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>A Chat</h1>
+    <p class="tagline">Talk to strangers anonymously</p>
+
+    <div id="status">Click start to find a stranger</div>
+
+    <div id="chatBox"></div>
+
+    <input type="text" id="message" placeholder="Type your message..." disabled>
+    <div class="buttons">
+      <button onclick="startChat()">Start</button>
+      <button onclick="sendMessage()">Send</button>
+      <button onclick="endChat()">End</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

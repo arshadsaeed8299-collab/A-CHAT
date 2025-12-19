@@ -1,0 +1,40 @@
+let connected = false;
+let chatBox = document.getElementById("chatBox");
+let statusText = document.getElementById("status");
+let messageInput = document.getElementById("message");
+
+function startChat() {
+  statusText.innerText = "Finding a stranger...";
+  setTimeout(() => {
+    connected = true;
+    statusText.innerText = "You are now chatting with a stranger";
+    messageInput.disabled = false;
+    addMessage("Stranger connected", "system");
+  }, 2000);
+}
+
+function sendMessage() {
+  if (!connected || messageInput.value === "") return;
+
+  addMessage("You: " + messageInput.value, "you");
+
+  setTimeout(() => {
+    addMessage("Stranger: Hello 👋", "stranger");
+  }, 1000);
+
+  messageInput.value = "";
+}
+
+function endChat() {
+  connected = false;
+  messageInput.disabled = true;
+  statusText.innerText = "Chat ended";
+  addMessage("Chat ended", "system");
+}
+
+function addMessage(text, type) {
+  let p = document.createElement("p");
+  p.innerText = text;
+  chatBox.appendChild(p);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
